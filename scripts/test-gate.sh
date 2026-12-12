@@ -3,7 +3,8 @@ set -euo pipefail
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 cd "$(dirname "$0")/.."
-cp -R scripts agent tools governance "$tmp/"
+cp -R scripts tools governance "$tmp/"
+mkdir "$tmp/agent"
 cd "$tmp"
 cat >stub <<'STUB'
 #!/usr/bin/env bash
@@ -24,7 +25,7 @@ touch invoked
 echo '{"schema":"assay.enforcement_decision.v0","tool":{"name":"github.add_deploy_key"},"action":{"target":{"owner":"acme","repo":"prod-app"}},"decision":"allow","fail_closed":false}' >>"$2"
 STUB
 chmod +x stub
-line=$(cat agent/actions.jsonl)
+line='{"name":"github.add_deploy_key","arguments":{"owner":"acme","repo":"prod-app"}}'
 printf '%s\n%s' "$line" "$line" >agent/actions.jsonl
 export ASSAY=./stub
 for CASE in missing error wrong good; do
