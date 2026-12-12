@@ -40,7 +40,7 @@ No real credentials, no real GitHub call.
 `scripts/run-gate.sh` sends each agent action through `assay-mcp-server proxy-enforce`, which decides
 per call before forwarding and writes an `assay.enforcement_decision.v0` record. `enforcement-sarif`
 projects the denies to SARIF 2.1.0; `.github/workflows/agent-gate.yml` uploads it to the Security tab
-and fails the PR on any deny.
+and fails the PR on any deny. A proxy failure, a missing or extra decision, or an unrelated allow also fails the gate.
 
 ## Bounded non-claims
 
